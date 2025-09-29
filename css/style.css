@@ -1,0 +1,93 @@
+/* Estilos personalizados para el portafolio */
+
+/* Importar fuente Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Variables CSS para modo claro y oscuro */
+:root {
+  --color-bg-primary: #f8f9fa;
+  --color-text-primary: #1a202c;
+  --color-text-secondary: #6b7280;
+}
+
+body.dark {
+  --color-bg-primary: #0f1419;
+  --color-text-primary: #e5e7eb;
+  --color-text-secondary: #9ca3af;
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Sticky header background transition */
+.header-sticky {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px 0 rgba(52, 52, 52, 0.03);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark .header-sticky {
+  background: rgba(15, 20, 25, 0.8);
+}
+
+/* Modal transitions */
+#project-modal {
+  display: flex;
+  pointer-events: none;
+}
+#project-modal.show {
+  opacity: 1 !important;
+  pointer-events: auto;
+}
+#project-modal .modal-content {
+  animation: modalIn 0.25s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modalIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Efectos de brillo dorado */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.gold-glow:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Animación de entrada suave para elementos */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: #1a202c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
+}
