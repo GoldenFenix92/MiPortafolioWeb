@@ -8,8 +8,8 @@ links:
   - url: "https://github.com/GoldenFenix92/technofix-solutions"
     label: "GitHub"
     icon: "github"
-  - url: "https://technofixsolutions.mx"
-    label: "Sitio Web"
+  - url: "https://technofix-preview.vercel.app"
+    label: "Demo"
     icon: "external-link"
 ---
 

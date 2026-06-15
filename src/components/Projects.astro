@@ -6,8 +6,8 @@ const projects = await getCollection('projects');
 function parseBody(body) {
   const parts = body.split(/\*{2}(.*?)\*{2}/);
   const result = {};
-  for (let i = 0; i < parts.length; i += 2) {
-    const key = parts[i]?.replace(/^\*{2}/, '').replace(/\*{2}$/, '').trim();
+  for (let i = 1; i < parts.length - 1; i += 2) {
+    const key = parts[i]?.trim();
     const value = parts[i + 1]?.trim();
     if (key === 'El Desafío') result.problem = value;
     if (key === 'Mi Solución') result.solution = value;
