@@ -1,0 +1,40 @@
+<section id="contact" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-p-gold/30">
+  <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-center text-p-gold">
+    Hablemos
+  </h2>
+  <div class="max-w-3xl mx-auto">
+    <p class="text-xl text-center mb-10 text-p-light-text">
+      Si tienes una oferta de trabajo, un proyecto interesante o simplemente quieres saludar, envíame un mensaje.
+    </p>
+    <form id="contact-form" action="https://formspree.io/f/mojzygnb" method="POST" class="space-y-6 p-8 rounded-xl shadow-lg border border-p-gold/30 bg-white/50 dark:bg-p-slate-dark/50 backdrop-blur-sm">
+      <div>
+        <label for="name" class="block text-sm font-medium mb-2 text-p-gold">Nombre</label>
+        <input type="text" id="name" name="name" required class="w-full p-3 rounded-lg border border-p-gold/50 focus:border-p-gold focus:ring-1 focus:ring-p-gold bg-white/80 dark:bg-p-dark-bg/80 text-p-slate-dark dark:text-p-dark-text placeholder-p-light-text/50 transition-colors duration-300">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium mb-2 text-p-gold">Email</label>
+        <input type="email" id="email" name="email" required class="w-full p-3 rounded-lg border border-p-gold/50 focus:border-p-gold focus:ring-1 focus:ring-p-gold bg-white/80 dark:bg-p-dark-bg/80 text-p-slate-dark dark:text-p-dark-text placeholder-p-light-text/50 transition-colors duration-300">
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-medium mb-2 text-p-gold">Mensaje</label>
+        <textarea id="message" name="message" rows="4" required class="w-full p-3 rounded-lg border border-p-gold/50 focus:border-p-gold focus:ring-1 focus:ring-p-gold bg-white/80 dark:bg-p-dark-bg/80 text-p-slate-dark dark:text-p-dark-text placeholder-p-light-text/50 transition-colors duration-300"></textarea>
+      </div>
+      <button type="submit" class="w-full py-3 bg-p-gold text-white font-bold rounded-lg hover:bg-p-gold/90 transition-all duration-300 cursor-pointer">
+        Enviar Mensaje
+      </button>
+      <div id="form-message" class="mt-4 text-center font-semibold hidden"></div>
+    </form>
+
+    <div class="flex justify-center space-x-6 mt-12">
+      <a href="https://www.linkedin.com/in/eliel-velazquez" target="_blank" class="text-p-gold hover:opacity-80 transition-opacity duration-300" aria-label="LinkedIn">
+        <i data-lucide="linkedin" class="w-8 h-8"></i>
+      </a>
+      <a href="https://github.com/GoldenFenix92" target="_blank" class="text-p-gold hover:opacity-80 transition-opacity duration-300" aria-label="GitHub">
+        <i data-lucide="github" class="w-8 h-8"></i>
+      </a>
+      <a href="mailto:lsc.eliel.velazquez@gmail.com" class="text-p-gold hover:opacity-80 transition-opacity duration-300" aria-label="Email">
+        <i data-lucide="mail" class="w-8 h-8"></i>
+      </a>
+    </div>
+  </div>
+</section>

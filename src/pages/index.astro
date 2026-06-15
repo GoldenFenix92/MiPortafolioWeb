@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import ProjectModal from '../components/ProjectModal.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main class="pt-20">
+    <Hero />
+    <About />
+    <Projects />
+    <Contact />
+  </main>
+  <Footer />
+  <ProjectModal />
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // --- Theme ---
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const userTheme = localStorage.getItem('theme');
+
+      function setTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
+        } else {
+          document.documentElement.classList.remove('dark');
+          if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
+        }
+        lucide.createIcons();
+        localStorage.setItem('theme', theme);
+      }
+
+      if (themeToggle) {
+        setTheme(userTheme || (prefersDark ? 'dark' : 'light'));
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          setTheme(isDark ? 'light' : 'dark');
+        });
+      }
+
+      // --- Mobile menu ---
+      const menuBtn = document.getElementById('menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          const menuIcon = menuBtn.querySelector('i');
+          if (mobileMenu.classList.contains('hidden')) {
+            menuIcon.setAttribute('data-lucide', 'menu');
+          } else {
+            menuIcon.setAttribute('data-lucide', 'x');
+          }
+          lucide.createIcons();
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            const menuIcon = menuBtn.querySelector('i');
+            menuIcon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+          });
+        });
+      }
+
+      // --- Project modal ---
+      const modal = document.getElementById('project-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener('click', () => {
+          modal.classList.remove('show');
+          setTimeout(() => modal.classList.add('hidden'), 300);
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModalBtn.click();
+        });
+      }
+
+      function openProjectModal(project) {
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-tags').innerHTML = project.tags
+          .map(
+            (tag) =>
+              `<span class="px-2 py-1 bg-p-gold/10 text-p-gold rounded text-xs font-semibold">${tag}</span>`
+          )
+          .join('');
+        document.getElementById('modal-problem').textContent = project.problem || '';
+        document.getElementById('modal-solution').textContent = project.solution || '';
+        document.getElementById('modal-result').textContent = project.result || '';
+        document.getElementById('modal-role').textContent = project.role;
+        document.getElementById('modal-tech').textContent = project.tech;
+        document.getElementById('modal-links').innerHTML = (project.links || [])
+          .map(
+            (link) =>
+              `<a href="${link.url}" target="_blank" class="inline-flex items-center text-p-gold hover:opacity-80 transition-opacity duration-300 border border-p-gold/50 rounded-lg px-4 py-2">
+                <i data-lucide="${link.icon}" class="w-4 h-4 mr-2"></i> ${link.label}
+              </a>`
+          )
+          .join('');
+
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.add('show'), 10);
+        lucide.createIcons();
+      }
+
+      // --- Project card click ---
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const project = JSON.parse(card.dataset.project);
+          openProjectModal(project);
+        });
+      });
+
+      // --- Contact form ---
+      const contactForm = document.getElementById('contact-form');
+      const formMsg = document.getElementById('form-message');
+      if (contactForm && formMsg) {
+        contactForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const formData = new FormData(contactForm);
+          try {
+            const res = await fetch(contactForm.action, {
+              method: 'POST',
+              body: formData,
+              headers: { Accept: 'application/json' },
+            });
+            if (res.ok) {
+              formMsg.textContent = 'Gracias por tu mensaje! Pronto me pondre en contacto.';
+              formMsg.className = 'mt-4 text-center font-semibold text-p-gold';
+              contactForm.reset();
+            } else {
+              formMsg.textContent = 'Hubo un error. Intenta de nuevo.';
+              formMsg.className = 'mt-4 text-center font-semibold text-red-500';
+            }
+          } catch {
+            formMsg.textContent = 'Hubo un error de conexion. Intenta de nuevo.';
+            formMsg.className = 'mt-4 text-center font-semibold text-red-500';
+          }
+          formMsg.classList.remove('hidden');
+          setTimeout(() => formMsg.classList.add('hidden'), 5000);
+        });
+      }
+
+      // --- Observer animations ---
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('fade-in');
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      document.querySelectorAll('#about, #projects, #contact').forEach((el) => {
+        observer.observe(el);
+      });
+
+      // --- Header scroll effect ---
+      window.addEventListener('scroll', () => {
+        const header = document.getElementById('header');
+        if (header) {
+          header.classList.toggle('shadow-lg', window.scrollY > 50);
+        }
+      });
+    });
+  </script>
+</BaseLayout>

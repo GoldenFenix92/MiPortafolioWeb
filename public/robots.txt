@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://goldenfenix92.github.io/MiPortafolioWeb/sitemap-index.xml

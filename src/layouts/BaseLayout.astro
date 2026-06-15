@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+const { title, description } = Astro.props;
+
+const siteTitle = title || 'Portafolio Profesional | Eliel Asarael Velázquez Viramontes';
+const siteDescription = description || 'Ingeniero en Sistemas Computacionales especializado en programación y ciberseguridad. Creo experiencias digitales intuitivas y eficientes.';
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{siteTitle}</title>
+    <meta name="description" content={siteDescription} />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={siteDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://goldenfenix92.github.io/MiPortafolioWeb" />
+    <meta property="og:image" content="https://goldenfenix92.github.io/MiPortafolioWeb/images/perfil.jpeg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={siteTitle} />
+    <meta name="twitter:description" content={siteDescription} />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@0.410.0/dist/umd/lucide.min.js" defer></script>
+  </head>
+  <body class="bg-p-light-bg text-p-slate-dark dark:bg-p-dark-bg dark:text-p-dark-text transition-colors duration-300">
+    <slot />
+  </body>
+</html>

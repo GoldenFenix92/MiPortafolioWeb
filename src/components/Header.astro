@@ -1,0 +1,25 @@
+<header id="header" class="header-sticky fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-p-dark-bg/80 backdrop-blur-md border-b border-p-gold/20">
+  <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+    <a href="#hero" class="text-xl md:text-2xl font-bold tracking-widest text-p-gold hover:opacity-80 transition-opacity duration-300">
+      Eliel Asarael Velázquez Viramontes
+    </a>
+    <div class="hidden md:flex space-x-8 items-center">
+      <a href="#about" class="text-sm font-medium hover:text-p-gold transition-colors duration-300">Sobre mí</a>
+      <a href="#projects" class="text-sm font-medium hover:text-p-gold transition-colors duration-300">Proyectos</a>
+      <a href="#contact" class="text-sm font-medium hover:text-p-gold transition-colors duration-300">Contacto</a>
+    </div>
+    <div class="flex items-center space-x-4">
+      <button id="theme-toggle" class="p-2 rounded-full border border-p-gold text-p-gold hover:bg-p-gold hover:text-white transition-all duration-300 focus:outline-none cursor-pointer">
+        <i data-lucide="sun" id="theme-icon" class="w-5 h-5"></i>
+      </button>
+      <button id="menu-button" class="md:hidden p-2 text-p-gold focus:outline-none cursor-pointer">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="md:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-p-dark-bg/95 backdrop-blur-md border-b border-p-gold/20 hidden">
+    <a href="#about" class="block py-3 px-4 text-center text-sm font-medium hover:bg-p-gold/10 transition-colors duration-300">Sobre mí</a>
+    <a href="#projects" class="block py-3 px-4 text-center text-sm font-medium hover:bg-p-gold/10 transition-colors duration-300">Proyectos</a>
+    <a href="#contact" class="block py-3 px-4 text-center text-sm font-medium hover:bg-p-gold/10 transition-colors duration-300">Contacto</a>
+  </div>
+</header>

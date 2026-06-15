@@ -1,0 +1,30 @@
+{
+  "name": "miportafolioweb",
+  "version": "1.0.0",
+  "description": "Portafolio profesional de Eliel Asarael Velázquez Viramontes",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GoldenFenix92/MiPortafolioWeb.git"
+  },
+  "keywords": [],
+  "author": "Eliel Asarael Velázquez Viramontes",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/GoldenFenix92/MiPortafolioWeb/issues"
+  },
+  "homepage": "https://github.com/GoldenFenix92/MiPortafolioWeb#readme",
+  "dependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "@tailwindcss/vite": "^4.3.1",
+    "astro": "^6.4.6",
+    "postcss": "^8.5.15",
+    "sharp": "^0.35.1",
+    "tailwindcss": "^3.4.19"
+  }
+}
