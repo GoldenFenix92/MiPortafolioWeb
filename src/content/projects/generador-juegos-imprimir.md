@@ -6,12 +6,12 @@ tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "PDF"]
 role: "Desarrollador Frontend"
 tech: "React 19, TypeScript, Vite 8, Tailwind CSS v4, Zustand, jsPDF"
 links:
-  url: "https://github.com/GoldenFenix92/Generador-de-juegos-para-imprimir"
-  label: "GitHub"
-  icon: "github"
-  url: "https://goldenfenix92.github.io/Generador-de-juegos-para-imprimir/"
-  label: "Demo"
-  icon: "external-link"
+  - url: "https://github.com/GoldenFenix92/Generador-de-juegos-para-imprimir"
+    label: "GitHub"
+    icon: "github"
+  - url: "https://goldenfenix92.github.io/Generador-de-juegos-para-imprimir/"
+    label: "Demo"
+    icon: "external-link"
 ---
 
 **El Desafío**

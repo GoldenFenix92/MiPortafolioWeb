@@ -6,9 +6,9 @@ tags: ["Python", "CustomTkinter", "python-docx", "GUI", "APA"]
 role: "Desarrollador de Software de Escritorio"
 tech: "Python 3.10, CustomTkinter, python-docx, Pillow"
 links:
-  url: "https://github.com/GoldenFenix92/Documents-Golden-Suite"
-  label: "GitHub"
-  icon: "github"
+  - url: "https://github.com/GoldenFenix92/Documents-Golden-Suite"
+    label: "GitHub"
+    icon: "github"
 ---
 
 **El Desafío**

@@ -6,9 +6,9 @@ tags: ["Python", "Excel", "Rescate de Datos", "Automatización"]
 role: "Desarrollador de Automatización de Datos"
 tech: "Python, procesamiento de archivos .xlsx, auditoría de fórmulas"
 links:
-  url: "https://github.com/GoldenFenix92/Excel-Sync-Ultra"
-  label: "GitHub"
-  icon: "github"
+  - url: "https://github.com/GoldenFenix92/Excel-Sync-Ultra"
+    label: "GitHub"
+    icon: "github"
 ---
 
 **El Desafío**
