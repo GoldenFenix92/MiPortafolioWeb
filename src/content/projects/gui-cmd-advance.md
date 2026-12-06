@@ -1,6 +1,7 @@
 ---
 title: "GUI CMD Advance"
 description: "Interfaz visual para comandos CMD de Windows, facilitando el uso de herramientas de línea de comandos mediante una aplicación de escritorio portable."
+image: "/images/perfil.jpeg"
 tags: ["Python", "Tkinter", "Windows CLI", "Portable EXE"]
 role: "Desarrollador de Software de Escritorio"
 tech: "Python, CustomTkinter, scripts de build para EXE portable"

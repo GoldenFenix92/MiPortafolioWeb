@@ -1,10 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import getCollection 'astro:content';
 
-const projects = await getCollection('projects');
-
+const projects await getCollection('projects')
 function parseBody(body) {
-  const parts = body.split(/\*{2}(.*?)\*{2}/);
+  const parts = body.split(/\*\*(.*?)\*\*/);
   const result = {};
   for (let i = 1; i < parts.length - 1; i += 2) {
     const key = parts[i]?.trim();
@@ -18,45 +17,40 @@ function parseBody(body) {
 ---
 
 <section id="projects" class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-p-gold/30">
-  <h2 class="text-4xl md:text-5xl font-extrabold mb-12 text-center text-p-gold">
-    Proyectos Destacados
-  </h2>
-  <p class="text-xl text-center mb-12 max-w-3xl mx-auto text-p-light-text">
-    Esta es una selección de mi trabajo que mejor refleja mi enfoque minimalista y mis habilidades técnicas en el desarrollo de soluciones funcionales y estéticas.
-  </p>
+  <h2 class="text-3xl font-extrabold mb-12 text-center text-p-gold">Mis Proyectos</h2>
   <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {
-      projects.map((p) => {
-        const parsed = parseBody(p.body);
-        return (
-          <div
-            class="project-card bg-white/50 dark:bg-p-slate-dark/50 border border-p-gold/30 rounded-xl shadow-md p-6 flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer"
-            data-project={JSON.stringify({
-              title: p.data.title,
-              tags: p.data.tags,
-              problem: parsed.problem,
-              solution: parsed.solution,
-              result: parsed.result,
-              role: p.data.role,
-              tech: p.data.tech,
-              links: p.data.links,
-            })}
-          >
-            <h3 class="text-2xl font-bold mb-2 text-p-gold">{p.data.title}</h3>
-            <div class="flex flex-wrap gap-2 mb-4">
-              {p.data.tags.map((tag) => (
-                <span class="px-2 py-1 bg-p-gold/10 text-p-gold rounded text-xs font-semibold">{tag}</span>
-              ))}
-            </div>
-            <p class="text-p-slate-dark/80 dark:text-p-dark-text/80 mb-4 flex-grow">
-              {p.data.description}
-            </p>
-            <button class="mt-auto text-p-gold font-semibold hover:underline flex items-center cursor-pointer">
-              Ver Detalles <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
-            </button>
+    {projects.map((p) => {
+      const parsed = parseBody(p.body)
+      const imagePath = p.data.image || '/images/perfil.jpeg'
+      return (
+        <div
+          class="project-card bg-white/50 dark:bg-p-slate-dark/50 border border-p-gold/30 rounded-xl shadow-md p-6 flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer"
+          data-project={JSON.stringify({
+            title: p.data.title,
+            tags: p.data.tags,
+            problem: parsed.problem,
+            solution: parsed.solution,
+            result: parsed.result,
+            role: p.data.role,
+            tech: p.data.tech,
+            links: p.data.links,
+          })}
+        >
+          <img src={imagePath} alt={p.data.title} class="w-full h-48 object-cover rounded-lg mb-4" />
+          <h3 class="text-2xl font-bold mb-2 text-p-gold">{p.data.title}</h3>
+          <div class="flex flex-wrap gap-2 mb-4">
+            {p.data.tags.map((tag) => (
+              <span class="px-2 py-1 bg-p-gold/10 text-p-gold rounded text-xs font-semibold">{tag}</span>
+            ))}
           </div>
-        );
-      })
-    }
+          <p class="text-p-slate-dark/80 dark:text-p-dark-text/80 mb-4 flex-grow">
+            {p.data.description}
+          </p>
+          <button class="mt-auto text-p-gold font-semibold hover:underline flex items-center cursor-pointer">
+            Ver Detalles <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+          </button>
+        </div>
+      )
+    })}
   </div>
 </section>

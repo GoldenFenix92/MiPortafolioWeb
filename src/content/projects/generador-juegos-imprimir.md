@@ -1,23 +1,24 @@
 ---
 title: "Generador de Juegos Imprimibles"
-description: "Aplicación web para generar, personalizar y descargar juegos educativos en PDF listos para imprimir."
-tags: ["React", "TypeScript", "Tailwind CSS", "PDF", "Zustand"]
-role: "Desarrollador Full Stack & Diseñador UX/UI"
-tech: "React 19, TypeScript, Vite, Tailwind CSS v4, React Router v7, Zustand, @react-pdf/renderer, Vitest"
+description: "Plataforma web para generar juegos educativos imprimibles como Sopa de Letras, Sudoku, Laberinto, Crucigramas y más, exportables a PDF."
+image: "/images/perfil.jpeg"
+tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "PDF"]
+role: "Desarrollador Frontend"
+tech: "React 19, TypeScript, Vite 8, Tailwind CSS v4, Zustand, jsPDF"
 links:
-  - url: "https://github.com/GoldenFenix92/Generador-de-juegos-para-imprimir"
-    label: "GitHub"
-    icon: "github"
-  - url: "https://goldenfenix92.github.io/Generador-de-juegos-para-imprimir/"
-    label: "Demo"
-    icon: "external-link"
+  url: "https://github.com/GoldenFenix92/Generador-de-juegos-para-imprimir"
+  label: "GitHub"
+  icon: "github"
+  url: "https://goldenfenix92.github.io/Generador-de-juegos-para-imprimir/"
+  label: "Demo"
+  icon: "external-link"
 ---
 
 **El Desafío**
-Falta de herramientas accesibles para generar juegos educativos personalizados en formato PDF, listos para imprimir y usar en entornos escolares o de capacitación.
+Docentes y padres necesitan herramientas rápidas para crear juegos educativos imprimibles que refuercen el aprendizaje de los estudiantes de forma lúdica.
 
 **Mi Solución**
-Creé una aplicación web completa que permite generar cinco tipos de juegos educativos: Sopa de Letras, Sudoku, Laberinto, Tres en Raya y Crucigrama. Cada juego tiene múltiples modos de generación, niveles de dificultad, y opciones para jugar online o descargar PDFs listos para imprimir. Incluye generación masiva de hasta 10 hojas, paginación, modo oscuro/claro, y diseño responsive con estilo crystal glass.
+Desarrollé una aplicación web que permite generar diferentes tipos de juegos educativos (Sopa de Letras, Sudoku, Laberinto, Crucigramas, Memoria, entre otros) con opciones de personalización y exportación directa a PDF para impresión.
 
 **Resultado**
-Aplicación web funcional desplegada en GitHub Pages que permite a educadores y usuarios generar juegos educativos personalizados en PDF, con soporte para juego online interactivo y descarga de múltiples hojas en un solo documento.
+Plataforma web funcional que permite generar juegos educativos imprimibles en segundos, con exportación a PDF lista para imprimir y usar en el aula o en casa.
