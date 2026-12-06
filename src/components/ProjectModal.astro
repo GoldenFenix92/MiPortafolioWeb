@@ -13,10 +13,10 @@ export interface Project {
 
 <div id="project-modal" class="fixed inset-0 bg-black/80 dark:bg-black/95 hidden items-center justify-center z-[100] p-4 transition-opacity duration-300 opacity-0">
   <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-xl bg-white dark:bg-p-dark-bg shadow-2xl p-6 md:p-10 relative transform transition-transform duration-300 scale-95">
-    <button id="close-modal-btn" class="absolute top-4 right-4 text-p-slate-dark dark:text-p-dark-text hover:text-p-gold transition-colors duration-300 cursor-pointer">
+    <button id="close-modal-btn" class="absolute top-4 right-4 text-p-slate-dark dark:text-p-dark-text hover:text-p-gold transition-colors duration-300 cursor-pointer" aria-label="Cerrar">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
-    <h3 id="modal-title" class="text-4xl font-bold mb-4 text-p-gold"></h3>
+    <h3 id="modal-title" class="text-4xl font-bold mb-4 text-p-gold">Detalles del Proyecto</h3>
     <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
     <div class="grid md:grid-cols-2 gap-8">
       <div>

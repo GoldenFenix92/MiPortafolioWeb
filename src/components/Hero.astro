@@ -1,3 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import emprendedor from '../images/emprendedor.jpg';
+---
+
 <section id="hero" class="container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center min-h-[calc(100vh-80px)] py-16">
   <div class="max-w-6xl w-full flex flex-col lg:flex-row items-center justify-between gap-12">
     <div class="lg:w-1/2 text-center lg:text-left">
@@ -22,7 +27,7 @@
     </div>
     <div class="lg:w-1/2 flex justify-center">
       <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-p-gold shadow-2xl">
-        <img src="/MiPortafolioWeb/images/perfil.jpeg" alt="Foto de Eliel Asarael Velázquez Viramontes" class="w-full h-full object-cover" loading="eager" fetchpriority="high" width="384" height="384" decoding="async" />
+        <Image src={emprendedor} alt="Foto de Eliel Asarael Velázquez Viramontes" class="w-full h-full object-cover" loading="eager" fetchpriority="high" width="384" height="384" decoding="async" />
         <div class="absolute inset-0 bg-gradient-to-r from-transparent via-p-gold/10 to-transparent animate-pulse"></div>
       </div>
     </div>

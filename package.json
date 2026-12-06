@@ -1,40 +1,30 @@
 {
   "name": "miportafolioweb",
   "version": "1.0.0",
-  "description": "Portafolio profesional de Eliel Asarael Velázquez Viramontes",
-  "type": "module",
+  "description": "Portfolio web para Eliel Asarael Velázquez Viramontes",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "lint": "eslint . --ext .astro,.js,.ts",
-    "test": "vitest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "vitest"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/GoldenFenix92/MiPortafolioWeb.git"
-  },
-  "keywords": [],
-  "author": "Eliel Asarael Velázquez Viramontes",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/GoldenFenix92/MiPortafolioWeb/issues"
-  },
-  "homepage": "https://github.com/GoldenFenix92/MiPortafolioWeb#readme",
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
-    "@tailwindcss/vite": "^4.3.1",
     "astro": "^5.0.0",
-    "postcss": "^8.5.15",
-    "sharp": "^0.35.1",
-    "tailwindcss": "^3.4.19"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-astro": "^1.7.0",
-    "prettier": "^3.10.2",
-    "vitest": "^5.1.2"
-  }
+    "@astrojs/eslint-plugin": "^1.0.0",
+    "@astrojs/prettier": "^1.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-astro": "^1.0.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5",
+    "vitest": "^1.0.0"
+  },
+  "type": "module"
 }
