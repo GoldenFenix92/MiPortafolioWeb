@@ -3,3 +3,8 @@ dist/
 .DS_Store
 *.local
 .astro/
+# Archivos locales de diagnóstico y logs del sistema (no pertenecen al repositorio)
+check-models.mjs
+check-models.txt
+debug.log
+ui-pkgs.cjs
