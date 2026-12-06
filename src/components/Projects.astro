@@ -1,7 +1,8 @@
 ---
-import getCollection 'astro:content';
+import { getCollection } from 'astro:content';
 
-const projects await getCollection('projects')
+const projects = await getCollection('projects');
+
 function parseBody(body) {
   const parts = body.split(/\*\*(.*?)\*\*/);
   const result = {};
