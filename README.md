@@ -1,62 +1,78 @@
-# Mi Portafolio Web
+# Portafolio Web
 
-Portafolio profesional de **Eliel Asarael Velázquez Viramontes** — Ingeniero en Sistemas Computacionales especializado en programación y ciberseguridad.
+Portafolio profesional **Eliel Asarael Velázquez Viramontes** Ingeniero Sistemas Computacionales especializado programación ciberseguridad.
 
 ## Stack
 
-- **[Astro](https://astro.build)** — Framework estático, zero JS por defecto
-- **[Tailwind CSS](https://tailwindcss.com)** — Estilos utilitarios
-- **[Formspree](https://formspree.io)** — Formulario de contacto sin backend
-- **[GitHub Pages](https://pages.github.com)** — Hosting + deploy automático
+- [Astro](https://astro.build) Framework estático, zero por defecto
+- [Tailwind CSS](https://tailwindcss.com) Estilos utilitarios
+- [Formspree](https://formspree.io) Formulario contacto sin backend
+- [GitHub Pages](https://pages.github.com) Hosting deploy automático
 
 ## Scripts
 
 ```bash
-npm run dev      # Servidor de desarrollo
-npm run build    # Build producción en dist/
-npm run preview  # Previsualizar build local
+npm run dev   Servidor desarrollo
+npm run build Build producción dist/
+npm run preview Previsualizar build local
+npm run lint  Ejecutar ESLint
+npm run format Formatear código con Prettier
+npm run test  Ejecutar Vitest
 ```
 
 ## Estructura
 
 ```
 src/
-├── components/   → Componentes reutilizables (Header, Hero, Projects, etc.)
+├── components/ Componentes reutilizables (Header, Hero, Projects, etc.)
 ├── content/
-│   └── projects/ → Proyectos en Markdown (agregar/editar sin tocar código)
-├── layouts/      → Layout base con SEO, OG tags y fonts
-├── pages/        → Página principal (index.astro)
-└── styles/       → Estilos globales
-public/           → Archivos estáticos (imágenes, robots.txt)
+│   └── projects/ Proyectos Markdown (agregar/editar sin tocar código)
+├── layouts/ Layout base con SEO, tags, fonts
+├── pages/ Página principal (index.astro)
+└── styles/ Estilos globales
+public/ Archivos estáticos (imágenes, robots.txt)
 ```
 
-## Agregar un proyecto nuevo
+## Proyectos Destacados
 
-1. Crear un archivo `.md` en `src/content/projects/`
-2. Copiar el frontmatter de un proyecto existente y llenar los campos
-3. El body del markdown debe seguir el formato:
+| Proyecto | Descripción | Tecnologías | Repositorio | Demo |
+|----------|-------------|-------------|-------------|------|
+| **TechnoFix Solutions** | Plataforma e-commerce con estética cyberpunk para servicios técnicos | Next.js 16, React 19, TS, Tailwind v4, Supabase | [GitHub](https://github.com/GoldenFenix92/technofix-solutions) | [Demo](https://technofix-preview.vercel.app) |
+| **Generador de Juegos Imprimibles** | Juegos educativos en PDF (Sopa de Letras, Sudoku, Laberinto, etc.) | React 19, TS, Vite, Tailwind v4, Zustand, PDF | [GitHub](https://github.com/GoldenFenix92/Generador-de-juegos-para-imprimir) | [Demo](https://goldenfenix92.github.io/Generador-de-juegos-para-imprimir/) |
+| **Sistema CEAS Tabasco** | Gestión administrativa para Contraloría del Estado de Tabasco | Laravel 12, PHP 8.5, Filament, MySQL, Bootstrap | [GitHub](https://github.com/GoldenFenix92/ceas-tabasco) | — |
+| **Documents Golden Suite** | Gestión y formateo de documentos académicos APA 6/7 | Python, CustomTkinter, python-docx | [GitHub](https://github.com/GoldenFenix92/Documents-Golden-Suite) | — |
+| **Excel Sync Ultra** | Rescate y limpieza de archivos Excel corruptos o protegidos | Python | [GitHub](https://github.com/GoldenFenix92/Excel-Sync-Ultra) | — |
+| **Aplicación Análisis Datos** | Herramienta para analizar y visualizar datos complejos | Python, Pandas, React, D3.js | [GitHub](#) | [Demo](#) |
+| **Plataforma E-learning** | Plataforma de aprendizaje en línea para instituciones educativas | Vue.js, Firebase, Tailwind CSS | [GitHub](#) | [Demo](#) |
+| **Sistema Gestión Seguridad** | Sistema centralizado para gestionar políticas de seguridad | React, Node.js, MongoDB, JWT | [GitHub](#) | [Demo](#) |
+
+## Agregar proyecto nuevo
+
+1. Crear archivo `.md` en `src/content/projects/`
+2. Copiar frontmatter de proyecto existente y llenar los campos
+3. Body del markdown debe seguir formato:
 
 ```md
 ---
 title: "Nombre del Proyecto"
-description: "Resumen breve para la tarjeta"
+description: "Resumen breve para tarjeta"
 tags: ["Tech1", "Tech2"]
 role: "Tu rol"
 tech: "Tecnologías usadas"
 links:
-  - url: "https://..."
-    label: "Demo"
-    icon: "external-link"
-  - url: "https://..."
-    label: "GitHub"
-    icon: "github"
+  url: https://...
+  label: "Demo"
+  icon: "external-link"
+  url: https://...
+  label: "GitHub"
+  icon: "github"
 ---
 
 **El Desafío**
 Descripción del problema.
 
 **Mi Solución**
-Descripción de la solución.
+Descripción solución.
 
 **Resultado**
 Resultados obtenidos.
@@ -66,8 +82,12 @@ Resultados obtenidos.
 
 ## Deploy
 
-El deploy es automático via GitHub Actions al hacer push a `main`:
-https://goldenfenix92.github.io/MiPortafolioWeb
+- Deploy automático con GitHub Actions al hacer push a `main`
+- Sitio en producción: https://goldenfenix92.github.io/MiPortafolioWeb
+
+## Capturas de pantalla
+
+Las capturas de pantalla de los proyectos se pueden encontrar en los respectivos repositorios de GitHub. Cada proyecto incluye imágenes en sus carpetas `assets/` o `public/images/`.
 
 ## Archivos antiguos (ya no necesarios)
 
