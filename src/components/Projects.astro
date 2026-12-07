@@ -22,7 +22,8 @@ function parseBody(body) {
   <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
     {projects.map((p) => {
       const parsed = parseBody(p.body)
-      const imagePath = p.data.image || '/images/perfil.jpeg'
+      const base = import.meta.env.BASE_URL || '/'
+const imagePath = p.data.image ? `${base}${p.data.image.replace(/^\//, '')}` : `${base}images/perfil.jpeg`
       return (
         <div
           class="project-card bg-white/50 dark:bg-p-slate-dark/50 border border-p-gold/30 rounded-xl shadow-md p-6 flex flex-col hover:shadow-xl transition-all duration-300 cursor-pointer"
