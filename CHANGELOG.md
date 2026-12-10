@@ -30,6 +30,7 @@ y el versionado sigue [SemVer](https://semver.org/lang/es/).
 
 - `package.json` declaraba paquetes inexistentes (`@astrojs/eslint-plugin`, `@astrojs/prettier`) que rompían `npm ci` y, por tanto, el deploy a GitHub Pages.
 - Faltaba `tailwindcss@3` como dependencia, necesaria para `@astrojs/tailwind`.
+- Faltaba `sharp` como dependencia explícita, lo que impedía optimizar imágenes en Linux y rompía el build de CI y el deploy a GitHub Pages.
 - `eslint.config.mjs` usaba la API de ESLint 9+ de forma incorrecta (`defineConfig` mal importado y formato `eslintrc`); ahora usa flat config válida.
 - El global `lucide` (CDN) quedó declarado para ESLint en `src/pages/index.astro`.
 - Se eliminaron las configuraciones ESLint duplicadas y obsoletas (`.eslintrc.cjs`, `eslint.config.cjs`).
