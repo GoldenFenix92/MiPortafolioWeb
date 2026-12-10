@@ -30,4 +30,14 @@ jobs:
         run: npm run test
 
       - name: Compilar el sitio
-        run: npm run build
+        run: |
+          set +e
+          npm run build > build.log 2>&1
+          code=$?
+          if [ "$code" -ne 0 ]; then
+            echo "El build falló con código $code. Últimas líneas:"
+            tail -n 120 build.log
+            msg=$(tail -n 80 build.log | sed -e 's/%/%25/g' -e 's/\r//g' | awk 'BEGIN{ORS="%0A"} {print}')
+            echo "::error title=Build del sitio fallido::${msg}"
+          fi
+          exit "$code"
