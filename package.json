@@ -1,14 +1,16 @@
 {
   "name": "miportafolioweb",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Portfolio web para Eliel Asarael Velázquez Viramontes",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "lint": "eslint . --ext .astro,.js,.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "test": "vitest"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
@@ -17,14 +19,15 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@astrojs/eslint-plugin": "^1.0.0",
-    "@astrojs/prettier": "^1.0.0",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-astro": "^1.0.0",
-    "prettier": "^3.2.5",
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^1.7.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^3.4.19",
     "typescript": "^5.4.5",
-    "vitest": "^1.0.0"
+    "vitest": "^5.1.2"
   },
   "type": "module"
 }

@@ -6,6 +6,10 @@ Documentación interna y README del proyecto.
 ## Skills principales
 - `academy-guide`
 - `internal-comms`
+- `doc-coauthoring`
+- `docx`
+- `pdf`
+- `pptx`
 - `mi-portafolio-web-project`
 
 ## Tareas típicas
@@ -18,5 +22,6 @@ Documentación interna y README del proyecto.
 ## Reglas a cumplir
 - Después de cada actualización testeada, analizar y actualizar README.md
 - Incluir capturas de pantalla profesionales en la documentación
+- Actualizar `CHANGELOG.md` cuando cambie la versión (`.opencode/rules/version-audit.md`)
 - Usar formato markdown consistente
 - Reportar al orquestador si la documentación no refleja el estado real del sitio

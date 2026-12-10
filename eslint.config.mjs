@@ -1,29 +1,38 @@
-import eslint from 'eslint';
+import js from '@eslint/js';
 import pluginAstro from 'eslint-plugin-astro';
+import tsParser from '@typescript-eslint/parser';
+import prettier from 'eslint-config-prettier';
 
-const { defineConfig } = eslint;
-
-export default defineConfig({
-  root: true,
-  env: {
-    browser: true,
-    node: true,
-    es2021: true,
+/**
+ * Configuración plana (flat config) de ESLint 10.
+ * Reglas base del proyecto Mi Portafolio Web.
+ */
+export default [
+  {
+    ignores: ['dist/**', 'node_modules/**', '.astro/**', 'public/**', '.opencode/**'],
   },
-  extends: [
-    'eslint:recommended',
-    'plugin:@astrojs/eslint/recommended',
-    'prettier',
-  ],
-  parserOptions: {
-    ecmaVersion: 12,
-    sourceType: 'module',
+  js.configs.recommended,
+  ...pluginAstro.configs['flat/recommended'],
+  {
+    files: ['**/*.astro'],
+    languageOptions: {
+      parserOptions: {
+        parser: tsParser,
+      },
+    },
   },
-  plugins: ['astro'],
-  rules: {
-    // Puedes añadir reglas personalizadas aquí
-    'no-console': 'warn',
-    'no-var': 'error',
-    'prefer-const': 'error',
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      parser: tsParser,
+    },
   },
-});
+  prettier,
+  {
+    rules: {
+      'no-console': 'warn',
+      'no-var': 'error',
+      'prefer-const': 'error',
+    },
+  },
+];

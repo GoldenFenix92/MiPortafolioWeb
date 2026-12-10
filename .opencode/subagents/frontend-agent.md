@@ -7,6 +7,8 @@ Diseño y maquetación del Hero y componentes visuales del sitio.
 - `frontend-design`
 - `brand-guidelines`
 - `theme-factory`
+- `algorithmic-art`
+- `canvas-design`
 - `mi-portafolio-web-project`
 
 ## Tareas típicas
@@ -20,5 +22,6 @@ Diseño y maquetación del Hero y componentes visuales del sitio.
 - Seguir la paleta de colores definida en `tailwind.config.mjs`
 - Usar la tipografía `Inter`
 - Aplicar las reglas de `frontend-design` (evitar defaults generados por IA)
-- Después de cada cambio, ejecutar `npm run build` y `npm run lint`
+- Después de cada cambio, ejecutar `npm run lint`, `npm run test` y `npm run build`
+- Cumplir `.opencode/rules/post-change-quality-audit.md` y `.opencode/rules/ui-guidelines.md`
 - Reportar al orquestador cualquier riesgo para la temática del proyecto

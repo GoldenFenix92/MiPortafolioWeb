@@ -17,5 +17,7 @@ Pruebas automatizadas del sitio web.
 ## Reglas a cumplir
 - Siempre esperar `networkidle` antes de inspeccionar el DOM
 - Usar descriptores claros (`text=`, `role=`, CSS selectors, IDs)
-- Después de cada cambio, ejecutar `npm run build` y `npm run test`
+- Verificar 375 / 768 / 1440 px en tema claro y oscuro
+- Después de cada cambio, ejecutar `npm run lint`, `npm run test` y `npm run build`
+- Cumplir `.opencode/rules/post-change-quality-audit.md`
 - Reportar al orquestador cualquier fallo o regresión

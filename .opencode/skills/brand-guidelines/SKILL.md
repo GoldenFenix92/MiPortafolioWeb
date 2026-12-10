@@ -1,6 +1,7 @@
 ---
 name: brand-guidelines
 description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply. For Mi Portafolio Web, use this to apply the project's own brand palette (p-gold, p-dark-bg, p-dark-text, etc.) consistently across all components and pages.
+license: Complete terms in LICENSE.txt
 ---
 
 # Anthropic Brand Styling

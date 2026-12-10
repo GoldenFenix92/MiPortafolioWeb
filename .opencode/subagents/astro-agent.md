@@ -18,5 +18,6 @@ Desarrollo en Astro y Content Collections del sitio.
 ## Reglas a cumplir
 - Seguir la estructura de carpetas definida en el proyecto
 - Usar `astro:assets` para imágenes en `src/`
-- Después de cada cambio, ejecutar `npm run build` y `npm run lint`
+- Después de cada cambio, ejecutar `npm run lint`, `npm run test` y `npm run build`
+- Cumplir `.opencode/rules/post-change-quality-audit.md`
 - Reportar al orquestador cualquier riesgo para la estabilidad del sitio

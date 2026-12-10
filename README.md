@@ -12,13 +12,39 @@ Portafolio profesional **Eliel Asarael Velázquez Viramontes** Ingeniero Sistema
 ## Scripts
 
 ```bash
-npm run dev   Servidor desarrollo
-npm run build Build producción dist/
-npm run preview Previsualizar build local
-npm run lint  Ejecutar ESLint
-npm run format Formatear código con Prettier
-npm run test  Ejecutar Vitest
+npm run dev         Servidor desarrollo
+npm run build       Build producción dist/
+npm run preview     Previsualizar build local
+npm run lint        Ejecutar ESLint (0 errores)
+npm run lint:fix    ESLint con autofix
+npm run format      Formatear código con Prettier
+npm run test        Ejecutar Vitest (una sola vez)
+npm run test:watch  Vitest en modo watch
 ```
+
+## Reglamento y skills
+
+El proyecto tiene un reglamento operativo obligatorio para agentes y colaboradores:
+
+- **`AGENTS.md`** — reglas que OpenCode carga automáticamente en cada sesión.
+- **`.opencode/REGLAMENTO.md`** — reglamento completo del proyecto (tests, commits, push, README, riesgos, subagentes).
+- **`.opencode/rules/`** — reglas técnicas detalladas:
+  - `post-change-quality-audit.md` — verificación obligatoria después de cada cambio.
+  - `ui-guidelines.md` — integración de UI, paleta, accesibilidad y temática.
+  - `version-audit.md` — versionado SemVer y `CHANGELOG.md`.
+- **`.opencode/skills/`** — 19 skills oficiales sincronizadas desde [`anthropics/skills`](https://github.com/anthropics/skills), con sus `references/`, `scripts/` y `assets/`.
+- **`skills-lock.json`** — inventario y hashes de las skills instaladas.
+- **`.opencode/subagents/`** — subagentes especializados (frontend, astro, theme, testing, docs y repo).
+
+### Verificación obligatoria
+
+Antes de cada commit o de dar una tarea por terminada:
+
+```bash
+npm run lint && npm run test && npm run build
+```
+
+El workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta estas mismas verificaciones en cada push y pull request a `main`.
 
 ## Estructura
 

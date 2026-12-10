@@ -17,9 +17,9 @@ description: Conocimiento completo del proyecto Mi Portafolio Web de Eliel Asara
 - **Estilos:** Tailwind CSS v3 vía `@astrojs/tailwind` ^6.0.2
 - **Formulario:** Formspree (sin backend)
 - **Hosting/Deploy:** GitHub Pages vía GitHub Actions (push a `main`)
-- **Testing:** Vitest ^1.0.0
-- **Lint:** ESLint ^8.57.0 + plugin Astro + Prettier
-- **UI opcional:** React ^18.2.0 (instalado como dependencia)
+- **Testing:** Vitest ^5.1.2 (`npm run test` valida el contenido en `tests/content.test.ts`)
+- **Lint:** ESLint ^10.16.0 (flat config) + `eslint-plugin-astro` + `@typescript-eslint/parser` + Prettier
+- **UI opcional:** React ^18.2.0 (declarado como dependencia, sin integración activa)
 
 ## Estructura de carpetas
 ```
@@ -56,7 +56,8 @@ public/
 
 ## Reglas de código
 ### ESLint
-- Extiende: `eslint:recommended`, `plugin:@astrojs/eslint/recommended`, `prettier`
+- Configuración plana en `eslint.config.mjs` (ESLint 10)
+- Extiende: `@eslint/js` recommended, `eslint-plugin-astro` flat/recommended, `prettier`
 - `no-console`: warn
 - `no-var`: error
 - `prefer-const`: error
@@ -74,9 +75,11 @@ public/
 | `dev` | `astro dev` |
 | `build` | `astro build` |
 | `preview` | `astro preview` |
-| `lint` | `eslint . --ext .astro,.js,.ts` |
+| `lint` | `eslint .` |
+| `lint:fix` | `eslint . --fix` |
 | `format` | `prettier --write .` |
-| `test` | `vitest` |
+| `test` | `vitest run` |
+| `test:watch` | `vitest` |
 
 ## Convenciones de commit
 - `feat:` para nuevas funcionalidades
@@ -92,12 +95,18 @@ public/
 
 ## Reglamento estricto del proyecto (aplicar en cada ejecución)
 
-1. **Test obligatorio después de cada cambio:** Después de realizar cambios al proyecto, debe realizarse un test para verificar que todo funcione correctamente. En caso contrario, aplicar la corrección antes de continuar.
+1. **Verificación obligatoria después de cada cambio:** ejecutar `npm run lint`, `npm run test` y `npm run build`; si algo falla, corregir la causa raíz y repetir antes de continuar. Detalle en `.opencode/rules/post-change-quality-audit.md`.
 
-2. **Commits en español:** Los commits serán exclusivamente en idioma español.
+2. **Commits en español:** Los commits serán exclusivamente en idioma español (Conventional Commits).
 
 3. **Push solo por indicación del usuario:** El push solo será ejecutado cuando el usuario lo indique explícitamente.
 
 4. **Actualizar README después de cada actualización:** En cada actualización y testeado correctamente, se deberá analizar el README y actualizarlo, tomando capturas para que la documentación se vea con más profesionalismo.
 
 5. **Debates sobre riesgos:** Si hay algo que pueda dañar el proyecto o no respete la temática, debe informarse al usuario y sugerir una alternativa para mantener la estabilidad.
+
+6. **Versionado SemVer:** `package.json` es la única fuente de verdad; actualizar `CHANGELOG.md` y usar tags `v<VERSION>` solo con autorización (`.opencode/rules/version-audit.md`).
+
+7. **Integración sobre fragmentación:** nuevas funciones como componentes/secciones del flujo principal; reutilizar `ProjectModal` y los tokens `p-*` (`.opencode/rules/ui-guidelines.md`).
+
+8. **Skills:** 19 skills oficiales en `.opencode/skills/` (fuente `anthropics/skills`), inventariadas en `skills-lock.json`. Revisar la skill más específica antes de improvisar.

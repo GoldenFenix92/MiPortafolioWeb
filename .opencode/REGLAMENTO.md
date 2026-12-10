@@ -4,11 +4,12 @@ Este reglamento aplica a **todas** las ejecuciones de tareas en este proyecto. C
 
 ## 1. Test obligatorio después de cada cambio
 
-Después de realizar cualquier cambio al proyecto (código, configuración, assets, etc.):
-- **Se debe ejecutar un test** para verificar que todo funcione correctamente.
-- Comandos recomendados: `npm run build`, `npm run lint`, `npm run test`, o `npm run dev` para verificar localmente.
-- **En caso de fallo:** aplicar la corrección inmediatamente antes de continuar con cualquier otra tarea.
-- No se considera una tarea completada hasta que el test pase exitosamente.
+Después de realizar cualquier cambio al proyecto (código, configuración, assets, documentación, skills):
+- **Se debe ejecutar la suite de verificación** para comprobar que todo funcione correctamente.
+- Comandos obligatorios: `npm run lint`, `npm run test` y `npm run build`.
+- Verificación visual con `npm run dev` o `npm run preview` (Playwright / skill `webapp-testing`) cuando el cambio afecte la interfaz.
+- **En caso de fallo:** aplicar la corrección inmediatamente y repetir la auditoría antes de continuar con cualquier otra tarea.
+- No se considera una tarea completada hasta que **todas** las verificaciones pasen.
 
 ## 2. Commits exclusivamente en español
 
@@ -45,3 +46,40 @@ Después de cada actualización y testeado correctamente:
 - Dependiendo de la tarea, se asignará el subagente correspondiente.
 - Cada subagente tiene un alcance definido y no debe salirse de sus responsabilidades.
 - Las tareas se ejecutan en paralelo cuando sean independientes.
+
+## 7. Auditoría obligatoria de calidad post-cambio
+
+Después de cada cambio es obligatorio ejecutar el ciclo de calidad descrito en
+[`.opencode/rules/post-change-quality-audit.md`](rules/post-change-quality-audit.md):
+
+1. `npm run lint` → 0 errores.
+2. `npm run test` → 0 fallos.
+3. `npm run build` → build completo.
+4. Verificación visual responsive y en tema claro/oscuro.
+5. Si algo falla, **no declarar la tarea terminada** y reparar la causa raíz.
+
+## 8. Versionado SemVer obligatorio
+
+La versión se rige por [`.opencode/rules/version-audit.md`](rules/version-audit.md):
+
+- `package.json` (`version`) es la **única fuente de verdad**.
+- `CHANGELOG.md` documenta cada versión (formato Keep a Changelog en español).
+- Los tags de Git deben ser `v<VERSION>` y solo se crean cuando el usuario lo solicite.
+- Prohibido hardcodear versiones o derivarlas del conteo de commits.
+
+## 9. Guías de interfaz (integración sobre fragmentación)
+
+Toda función nueva debe integrarse en el flujo principal del sitio, según
+[`.opencode/rules/ui-guidelines.md`](rules/ui-guidelines.md):
+
+- Secciones/componentes en `src/pages/index.astro` y `src/components/`; datos desde content collections.
+- Reutilizar `ProjectModal.astro`; no crear páginas o ventanas nuevas sin aprobación explícita.
+- Usar la paleta `p-*`, tipografía Inter, iconos Lucide y gradiente `gold-gradient`.
+- Prohibidos los emojis decorativos y los colores hex sueltos.
+
+## 10. Skills oficiales y sincronización
+
+- Las skills viven en `.opencode/skills/<nombre>/SKILL.md` (con sus `references/`, `scripts/` y `assets/`).
+- El inventario y los hashes se fijan en `skills-lock.json` (fuente: `anthropics/skills`).
+- Antes de crear una skill nueva, revisar las skills oficiales instaladas y usar la más específica.
+- Toda skill nueva o actualizada debe pasar la auditoría de calidad del artículo 7.
